@@ -15,6 +15,8 @@ for f in man['js']:
     js.append('// ===== %s =====\n'%f+open(os.path.join(src,'js',f),encoding='utf-8').read())
 code='\n'.join(js).replace('/*ASSETS*/',json.dumps(sprites)).replace('/*MAPTILES*/',json.dumps(tiles))
 html=open(os.path.join(src,'template.html'),encoding='utf-8').read().replace('/*SCRIPT*/',code)
+ph=open(os.path.join(src,'vendor','phaser.min.js'),encoding='utf-8').read().replace('</script','<\\/script')
+html=html.replace('<!--PHASER-->','<script>'+ph+'</script>',1)
 out=os.path.join(root,'dist','index.html')
 if '--out' in sys.argv:out=sys.argv[sys.argv.index('--out')+1]
 os.makedirs(os.path.dirname(out),exist_ok=True)

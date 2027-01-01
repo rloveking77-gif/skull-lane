@@ -11,5 +11,5 @@ function loop(now){
   draw();
   requestAnimationFrame(loop);
 }
-requestAnimationFrame(loop);
+showMenu(()=>{reset();last=performance.now();requestAnimationFrame(loop);});
 

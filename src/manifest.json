@@ -32,6 +32,7 @@
   "render/draw.js",
   "ui/hud.js",
   "ui/input.js",
+  "ui/menu.js",
   "main.js"
  ]
 }
