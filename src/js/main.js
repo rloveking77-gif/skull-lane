@@ -45,9 +45,9 @@ function screenBox(html){
   return {el,close(){removeEventListener('resize',place);el.remove();}};
 }
 
-function showHeroSelect(){
+function showHeroSelect(forDemo){
   let sel=HERO_DEF.id;
-  const s=screenBox(`<h2>انتخاب هیرو</h2>
+  const s=screenBox(`<h2>${forDemo===true?'دمو شخصیت‌ها':'انتخاب هیرو'}</h2>
     <div class="row">
       <div class="card" data-id="skull"><img src="${IMG.nhead.src}" alt=""><span>${HEROES.skull.name}</span></div>
       <div class="card" data-id="chick"><img src="${IMG.bbody.src}" alt=""><span>${HEROES.chick.name}</span></div>
@@ -59,7 +59,7 @@ function showHeroSelect(){
     s.el.querySelectorAll('[data-id]').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
     s.el.querySelector('.info').textContent='جان '+h.hp+' · سرعت '+h.speed+' · برد '+h.range;};
   s.el.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>pick(c.dataset.id));pick(sel);
-  s.el.querySelector('.go').onclick=()=>{s.close();useHero(sel);showLoading();};
+  s.el.querySelector('.go').onclick=()=>{s.close();useHero(sel);if(forDemo===true)startDemo();else showLoading();};
   s.el.querySelector('.back').onclick=()=>{s.close();showMenu(showHeroSelect);};
 }
 
@@ -104,23 +104,31 @@ function useHero(id){
   };
 }
 
+const ARENA=[3050,5650]; // فقط وسط لاین، بین دو تاور اول
 const botBrain=updateBot;
-updateBot=dt=>{ // در دمو، حریف فقط آدمک تمرینی است
+updateBot=dt=>{ // در دمو نه حریف هست، نه موج
   if(!demo)return botBrain(dt);
-  waveT=WAVE_EVERY;bot.flash-=dt;bot.cd=1;bot.moving=false;bot.x=SPAWN.x+260;bot.y=SPAWN.y;
-  if(bot.dead||bot.hp<bot.max*.4){bot.dead=0;bot.hp=bot.max;}
+  waveT=WAVE_EVERY;bot.dead=1e9;
+  hero.x=Math.max(ARENA[0],Math.min(ARENA[1],hero.x));
+  for(const b of buildings)if(b.dead||b.hp<BLD.tower.hp*.3){b.dead=false;b.hp=BLD.tower.hp;}
 };
 function startGame(isDemo){
   demo=isDemo;reset();
+  if(demo){
+    buildings=buildings.filter(b=>Math.abs(b.x-MIDX)<1200);
+    creeps=[];bot.dead=1e9;hero.x=MIDX;
+  }
   last=performance.now();const id=++run;requestAnimationFrame(t=>loop(t,id));
 }
-function openDemo(id){
-  id=typeof id==='string'?id:'skull';useHero(id);startGame(true);
+function startDemo(){
+  startGame(true);
   const s=screenBox('<div class="row"><button class="sw">تعویض هیرو</button><button class="back">منو</button></div>');
   s.el.style.cssText+=';background:none;pointer-events:none;justify-content:flex-start;padding-top:52px';
   s.el.querySelector('.row').style.pointerEvents='auto';
-  s.el.querySelector('.sw').onclick=()=>{s.close();openDemo(id==='skull'?'chick':'skull');};
-  s.el.querySelector('.back').onclick=()=>{s.close();run++;showMenu(showHeroSelect);};
+  const leave=()=>{s.close();run++;};
+  s.el.querySelector('.sw').onclick=()=>{leave();showHeroSelect(true);};
+  s.el.querySelector('.back').onclick=()=>{leave();showMenu(showHeroSelect);};
 }
+function openDemo(){showHeroSelect(true);}
 
 showMenu(showHeroSelect);
