@@ -28,9 +28,9 @@ function showMenu(onStart){
       btn.fn=()=>{
         const glow=scene.add.rectangle(btn.x,btn.y,btn.w*.92,btn.h*.75,0xffffff,.35);
         scene.tweens.add({targets:glow,alpha:0,duration:250,onComplete:()=>glow.destroy()});
-        if(id!=='start'){toast('به زودی');return;}
+        if(id!=='start'&&id!=='demo'){toast('به زودی');return;}
         done=true;
-        setTimeout(()=>{removeEventListener('resize',redraw);game.destroy(true);box.remove();onStart();},200);
+        setTimeout(()=>{removeEventListener('resize',redraw);game.destroy(true);box.remove();(id==='demo'?openDemo:onStart)();},200);
       };
       buttons.push(btn);
     }

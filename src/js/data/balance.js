@@ -1,5 +1,5 @@
 /* اعداد بالانس بازی. برای تغییر تعادل فقط همین‌جا و heroes.js را عوض کن. */
-const HERO_SPEED=HERO_DEF.speed, RANGE=HERO_DEF.range, DAMAGE=HERO_DEF.damage, FIRE_DELAY=HERO_DEF.fireDelay, RELOAD=HERO_DEF.reload, HERO_HP=HERO_DEF.hp;
+let HERO_SPEED=HERO_DEF.speed, RANGE=HERO_DEF.range, DAMAGE=HERO_DEF.damage, FIRE_DELAY=HERO_DEF.fireDelay, RELOAD=HERO_DEF.reload, HERO_HP=HERO_DEF.hp;
 
 const TOWER_RANGE=330, TOWER_DAMAGE=DAMAGE, TOWER_HP=900, BASE_HP=1400;
 
